@@ -3,97 +3,45 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#070a0f">
-<title>WIND PHONE — Screen Concept</title>
+<meta name="theme-color" content="#020408">
+<title>WIND — Screen</title>
 <style>
-:root{color-scheme:dark;--bg:#070a0f;--panel:#101722;--line:#263448;--cyan:#73e7ff;--muted:#91a0b4;--white:#edf5ff}
-*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 50% 0,#173044 0,transparent 42%),var(--bg);color:var(--white);font:15px/1.5 Inter,system-ui,Segoe UI,sans-serif}
-header{max-width:1050px;margin:auto;padding:24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff12}.brand{font-weight:900;letter-spacing:.22em}.brand span{color:var(--cyan)}.tag,.muted{color:var(--muted);font-size:11px;letter-spacing:.14em}
-main{max-width:1050px;margin:auto;padding:44px 20px 70px}.intro{text-align:center;margin-bottom:30px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.25em;font-weight:800}.intro h1{font-size:clamp(38px,6vw,64px);line-height:1;margin:13px 0;letter-spacing:-.05em}.intro p{color:var(--muted);max-width:590px;margin:auto}
-.layout{display:grid;grid-template-columns:minmax(260px,390px) minmax(300px,1fr);gap:24px;align-items:center}.device-card,.panel{background:linear-gradient(145deg,#121b27,#0b1018);border:1px solid var(--line);border-radius:24px;padding:22px}.device-card{text-align:center}.card-head{display:flex;justify-content:space-between;align-items:center;font-size:11px;letter-spacing:.16em;color:#c7d4e5}.live{color:#8df0bd}
-.phone-stage{height:520px;display:flex;align-items:center;justify-content:center;perspective:900px}.phone{height:455px;width:222px;padding:6px;border-radius:38px;position:relative;background:linear-gradient(110deg,#7d8793,#202a37 20%,#3d4958 52%,#0c1119 85%);box-shadow:0 28px 65px #000b,inset 0 0 0 1px #d5e1f055;transform:rotateY(-5deg)}
-.screen{height:100%;border-radius:32px;background:#020306;border:2px solid #414b59;position:relative;overflow:hidden;transition:background .25s,box-shadow .25s}
-.screen:before{content:"";position:absolute;z-index:2;top:10px;left:50%;transform:translateX(-50%);width:56px;height:9px;border-radius:9px;background:#111722}
-.screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,#ffffff0a,transparent 35%,#ffffff05 70%,transparent)}
-.screen.lit{background:radial-gradient(ellipse at 50% 30%,#102638,#03070d 65%);box-shadow:inset 0 0 35px #69dcff1a}
-.screen-off{position:absolute;inset:0;display:grid;place-items:center;color:#344253;font-size:10px;letter-spacing:.3em;opacity:0;transition:opacity .2s}.screen:not(.lit) .screen-off{opacity:1}
-.side-key{position:absolute;right:-7px;width:7px;border-radius:5px;background:linear-gradient(90deg,#aab5c2,#343f4d);border:1px solid #8795a5;cursor:pointer}.power-key{top:145px;height:54px}.vol-up{top:80px;height:37px}.vol-down{top:122px;height:37px}
-.device-caption{color:var(--muted);font-size:10px;letter-spacing:.16em;margin-top:-4px}
-.panel h2{font-size:23px;margin:22px 0 4px}.panel>p{color:var(--muted);margin:0 0 20px}
-.status{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:18px}.pill{border:1px solid #304157;border-radius:999px;padding:6px 10px;color:#b9cadb;font-size:11px}.pill strong{color:var(--cyan)}
-.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.actions button,.component-buttons button{border:1px solid #34465b;background:#111c29;color:#dce9f7;border-radius:12px;padding:12px;font-weight:750;cursor:pointer;transition:.18s}.actions button:hover,.component-buttons button:hover,.actions button:focus-visible,.component-buttons button:focus-visible{border-color:var(--cyan);color:var(--cyan);background:#70e4ff12;outline:none}.actions button:active,.component-buttons button:active{transform:scale(.97)}
-.volume-row{display:flex;align-items:center;gap:12px;margin:17px 0;color:var(--muted);font-size:12px}.volume-row input{flex:1;accent-color:var(--cyan)}
-.component-buttons{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}.component-buttons button{font-size:12px;padding:9px 11px}.component-buttons button.active{border-color:var(--cyan);color:var(--cyan)}
-#detail{margin-top:14px;min-height:46px;padding:12px;border-radius:12px;background:#080e17;border:1px solid #1d2a3b;color:#b7c8d9;font-size:13px}
-.note{margin-top:15px;padding:13px;border-left:2px solid var(--cyan);background:#70e4ff0a;color:#c5d6e8;font-size:12px}
-footer{border-top:1px solid #ffffff12;text-align:center;padding:22px;color:#718096;font-size:11px;letter-spacing:.12em}
-@media(max-width:720px){main{padding:35px 13px 50px}.layout{grid-template-columns:1fr}.device-card,.panel{padding:18px}.phone-stage{height:490px}.phone{height:425px;width:208px}.intro h1{font-size:43px}}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#020408}
+#screen{width:100%;height:100%;position:relative;overflow:hidden;background:#020408;cursor:pointer;transition:background .35s}
+#screen.on{background:radial-gradient(ellipse at 50% 45%,#102b3b 0%,#07131f 42%,#020408 78%)}
+#screen:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#ffffff09,transparent 35%,#8beaff05 70%,transparent)}
+#glow{position:absolute;width:45vw;height:45vw;max-width:520px;max-height:520px;left:50%;top:50%;transform:translate(-50%,-50%);border-radius:50%;background:#5bdcff;filter:blur(110px);opacity:0;transition:opacity .4s}
+#screen.on #glow{opacity:.12}
+#hint{position:absolute;left:0;right:0;bottom:28px;text-align:center;color:#536574;font:10px/1.4 system-ui,sans-serif;letter-spacing:.28em;user-select:none}
+#screen.on #hint{color:#6e9bad}
 </style>
 </head>
 <body>
-<header><div class="brand">WIND<span> / </span>LAB</div><div class="tag">SCREEN CONCEPT · 001</div></header>
-<main>
-<section class="intro"><div class="eyebrow">ONE DEVICE. ONE SCREEN.</div><h1>WIND PHONE</h1><p>A front-only phone concept. Tap the physical controls to test the display, volume and sound effects. No operating system or apps are installed.</p></section>
-<section class="layout">
-<div class="device-card"><div class="card-head"><span>FRONT VIEW ONLY</span><span class="live">● INTERACTIVE</span></div>
-<div class="phone-stage"><div class="phone" aria-label="Front view of WIND phone">
-<div class="screen" id="screen"><div class="screen-off">DISPLAY OFF</div></div>
-<button class="side-key vol-up" id="volUp" aria-label="Volume up" title="Volume up"></button>
-<button class="side-key vol-down" id="volDown" aria-label="Volume down" title="Volume down"></button>
-<button class="side-key power-key" id="power" aria-label="Power button" title="Power"></button>
-</div></div><div class="device-caption">FRONT GLASS · DISPLAY · PHYSICAL SIDE KEYS</div></div>
-<div class="panel"><div class="card-head"><span>HARDWARE TEST PANEL</span><span>LIVE DEMO</span></div>
-<h2>Tap. Feel. Hear.</h2><p>Every control below works in this browser demo. Sound starts after your first interaction.</p>
-<div class="status"><span class="pill">Display: <strong id="displayState">OFF</strong></span><span class="pill">Volume: <strong id="volumeState">50%</strong></span><span class="pill">Sound: <strong id="soundState">ON</strong></span></div>
-<div class="actions">
-<button id="powerAction">⏻ Power on</button><button id="soundToggle">♪ Sound: ON</button>
-<button id="testSound">♫ Test sound</button><button id="vibrate">〰 Vibration test</button>
-</div>
-<div class="volume-row"><span>VOLUME</span><input id="volume" type="range" min="0" max="100" value="50"><strong id="volumeNumber">50%</strong></div>
-<div class="muted">COMPONENT INFO</div>
-<div class="component-buttons">
-<button class="active" data-info="Display: a blank front screen. Power toggles the panel glow only; there is no operating system or user interface.">Display</button>
-<button data-info="Power key: a physical side button. In this demo it turns the blank display glow on or off and plays a soft click.">Power key</button>
-<button data-info="Volume keys: physical side buttons. Tap them or use the slider to change the demo sound level.">Volume keys</button>
-<button data-info="Speaker: simulated browser audio is used for the sound effects. No real phone speaker hardware is connected.">Speaker</button>
-<button data-info="USB-C: a concept charging/data port. It is not physically connected in this browser model.">USB-C</button>
-<button data-info="Camera: camera hardware is not shown in this front-only view.">Camera</button>
-</div>
-<div id="detail" aria-live="polite">Display: a blank front screen. Power toggles the panel glow only; there is no operating system or user interface.</div>
-<div class="note"><b>NO OS — BY DESIGN.</b><br>This is an interactive visual concept, not a real or bootable phone. No Android, Windows, Linux, firmware, launcher or apps are included.</div>
-</div>
-</section>
+<main id="screen" aria-label="WIND blank screen. Tap to turn on or off." role="button" tabindex="0">
+<div id="glow"></div>
+<div id="hint">TAP TO POWER ON</div>
 </main>
-<footer>WIND PHONE · SCREEN CONCEPT BY ANI STUDIO · BROWSER DEMO</footer>
 <script>
-const screenEl=document.getElementById('screen');
-const displayState=document.getElementById('displayState');
-const powerAction=document.getElementById('powerAction');
-const volume=document.getElementById('volume');
-const volumeState=document.getElementById('volumeState');
-const volumeNumber=document.getElementById('volumeNumber');
-const soundToggle=document.getElementById('soundToggle');
-const soundState=document.getElementById('soundState');
-let isOn=false, soundOn=true, audioContext=null;
-function audio(){if(!audioContext){const Ctx=window.AudioContext||window.webkitAudioContext;if(Ctx)audioContext=new Ctx()}if(audioContext&&audioContext.state==='suspended')audioContext.resume();return audioContext}
-function tone(freq=620,duration=.055,type='sine'){
- if(!soundOn)return;const ctx=audio();if(!ctx)return;
- const osc=ctx.createOscillator(),gain=ctx.createGain();osc.type=type;osc.frequency.setValueAtTime(freq,ctx.currentTime);
- gain.gain.setValueAtTime(Math.max(.001,Number(volume.value)/100*.09),ctx.currentTime);
- gain.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+duration);
- osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+duration);
+const screen=document.getElementById('screen');
+const hint=document.getElementById('hint');
+let on=false,ctx=null;
+function clickSound(){
+ try{
+  const AudioCtx=window.AudioContext||window.webkitAudioContext;
+  if(!AudioCtx)return;
+  if(!ctx)ctx=new AudioCtx();
+  if(ctx.state==='suspended')ctx.resume();
+  const osc=ctx.createOscillator(),gain=ctx.createGain();
+  osc.type='sine';osc.frequency.setValueAtTime(on?680:360,ctx.currentTime);
+  gain.gain.setValueAtTime(.0001,ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.055,ctx.currentTime+.012);
+  gain.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.12);
+  osc.connect(gain);gain.connect(ctx.destination);osc.start();osc.stop(ctx.currentTime+.13);
+ }catch(e){}
 }
-function setPower(value){isOn=value;screenEl.classList.toggle('lit',isOn);displayState.textContent=isOn?'ON':'OFF';powerAction.textContent=isOn?'⏻ Power off':'⏻ Power on';tone(isOn?740:380,.09,'triangle')}
-function setVolume(value){volume.value=Math.max(0,Math.min(100,value));volumeState.textContent=volume.value+'%';volumeNumber.textContent=volume.value+'%';tone(450+Number(volume.value)*3,.04)}
-document.getElementById('power').addEventListener('click',()=>setPower(!isOn));
-powerAction.addEventListener('click',()=>setPower(!isOn));
-document.getElementById('volUp').addEventListener('click',()=>setVolume(Number(volume.value)+10));
-document.getElementById('volDown').addEventListener('click',()=>setVolume(Number(volume.value)-10));
-volume.addEventListener('input',()=>{volumeState.textContent=volume.value+'%';volumeNumber.textContent=volume.value+'%'});volume.addEventListener('change',()=>tone(650,.06));
-soundToggle.addEventListener('click',()=>{soundOn=!soundOn;soundState.textContent=soundOn?'ON':'OFF';soundToggle.textContent='♪ Sound: '+(soundOn?'ON':'OFF');if(soundOn)tone(780,.08)});
-document.getElementById('testSound').addEventListener('click',()=>{tone(520,.07);setTimeout(()=>tone(780,.1),100)});
-document.getElementById('vibrate').addEventListener('click',()=>{if(navigator.vibrate)navigator.vibrate([80,40,80]);else document.getElementById('detail').textContent='Vibration is not supported by this browser/device. The button is working, but no vibration motor is available.';tone(300,.1,'square')});
-document.querySelectorAll('.component-buttons button').forEach(button=>button.addEventListener('click',()=>{document.querySelectorAll('.component-buttons button').forEach(b=>b.classList.remove('active'));button.classList.add('active');document.getElementById('detail').textContent=button.dataset.info;tone(600,.045)}));
+function toggle(){on=!on;screen.classList.toggle('on',on);hint.textContent=on?'WIND':'TAP TO POWER ON';clickSound()}
+screen.addEventListener('click',toggle);
+screen.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();toggle()}});
 </script>
 </body>
 </html>
