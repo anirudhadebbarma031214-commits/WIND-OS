@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080b10">
+<title>WIND PHONE — Hardware Concept</title>
+<style>
+:root{color-scheme:dark;--bg:#080b10;--panel:#101722;--line:#253244;--muted:#91a0b4;--cyan:#70e4ff;--white:#edf5ff}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#183044 0,transparent 48%),var(--bg);color:var(--white);font:15px/1.5 Inter,ui-sans-serif,system-ui,Segoe UI,sans-serif}
+header{max-width:1180px;margin:auto;padding:28px 24px;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff12}
+.brand{font-weight:900;letter-spacing:.22em}.brand span{color:var(--cyan)}.tag{font-size:11px;color:var(--muted);letter-spacing:.16em}
+main{max-width:1180px;margin:auto;padding:55px 24px 80px}.intro{text-align:center;margin-bottom:38px}.eyebrow{color:var(--cyan);font-size:11px;letter-spacing:.25em;font-weight:800}.intro h1{font-size:clamp(36px,6vw,68px);line-height:1;margin:14px 0;letter-spacing:-.055em}.intro p{color:var(--muted);max-width:600px;margin:0 auto}
+.stage{display:grid;grid-template-columns:1fr 1fr;gap:22px;align-items:stretch}.device-card,.info{background:linear-gradient(145deg,#121b27,#0b1018);border:1px solid var(--line);border-radius:24px;padding:25px;min-height:510px}.card-head{display:flex;justify-content:space-between;align-items:center;color:#c7d4e5;font-size:12px;letter-spacing:.16em}.live{color:#8df0bd;font-size:10px}
+.phone-wrap{height:410px;display:flex;align-items:center;justify-content:center;gap:28px;perspective:900px}.phone{height:365px;width:177px;border-radius:32px;background:linear-gradient(115deg,#69717c,#171d26 20%,#303946 52%,#0d1118 85%);padding:5px;box-shadow:0 25px 55px #000a, inset 0 0 0 1px #aebdce55;position:relative;transform:rotateY(-9deg) rotateX(2deg)}
+.screen{height:100%;border-radius:28px;background:#020306;border:2px solid #414b59;position:relative;overflow:hidden}.screen:before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:48px;height:7px;border-radius:8px;background:#111722}.screen:after{content:"";position:absolute;inset:0;background:linear-gradient(125deg,#ffffff0a,transparent 35%,#ffffff05 70%,transparent)}
+.back{height:365px;width:177px;border-radius:32px;background:linear-gradient(135deg,#303b49,#111923 55%,#3b4653);border:1px solid #718093;padding:17px;box-shadow:0 25px 55px #0008;position:relative}
+.camera-island{width:76px;height:105px;border-radius:20px;background:#111821;border:1px solid #69788b;padding:9px;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.lens{border-radius:50%;background:radial-gradient(circle at 35% 30%,#8ca6c7 0 7%,#26384f 18%,#05080d 65%);border:2px solid #68798d}
+.flash{width:13px;height:13px;border-radius:50%;background:#e7e2c8;justify-self:center;align-self:center}
+.logo{position:absolute;bottom:38px;left:0;right:0;text-align:center;font-weight:900;letter-spacing:.25em;color:#aab8c9;font-size:13px}
+.side{height:365px;width:19px;border-radius:12px;background:linear-gradient(90deg,#111923,#7b8795,#1b2531);position:relative;box-shadow:0 18px 40px #0008}
+.side i{position:absolute;left:-2px;width:23px;height:42px;border-radius:6px;background:linear-gradient(90deg,#141b24,#8995a2,#1b2531);border:1px solid #a5b2c1}
+.side .pwr{top:105px;height:54px}.side .vol1{top:48px}.side .vol2{top:95px}
+.caption{color:var(--muted);text-align:center;font-size:11px;margin-top:-3px}
+.info h2{font-size:24px;margin:24px 0 5px}.info>p{color:var(--muted);margin-top:0}
+.parts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}.part{background:#0a111a;border:1px solid #263547;border-radius:13px;padding:12px}.part b{display:block;font-size:13px}.part small{color:var(--muted);font-size:11px}
+.note{margin-top:18px;padding:14px;border-left:2px solid var(--cyan);background:#70e4ff0a;color:#c5d6e8;font-size:12px}
+.controls{display:flex;flex-wrap:wrap;gap:9px;margin-top:25px}.controls button{border:1px solid #34465b;background:#111c29;color:#dce9f7;border-radius:10px;padding:10px 13px;font-weight:700;cursor:pointer}.controls button:hover,.controls button.active{border-color:var(--cyan);color:var(--cyan);background:#70e4ff12}
+#detail{margin-top:14px;min-height:44px;color:#aebed0;font-size:13px}
+footer{border-top:1px solid #ffffff12;text-align:center;padding:22px;color:#718096;font-size:11px;letter-spacing:.12em}
+@media(max-width:760px){main{padding:38px 14px 55px}.stage{grid-template-columns:1fr}.device-card,.info{min-height:auto;padding:19px}.phone-wrap{gap:17px;height:380px}.phone,.back{transform:none;height:330px;width:158px}.side{height:330px}.intro h1{font-size:43px}}
+@media(max-width:390px){.phone-wrap{gap:11px}.phone,.back{width:139px;height:300px}.side{height:300px}.back{padding:13px}.camera-island{transform:scale(.85);transform-origin:top left}}
+</style>
+</head>
+<body>
+<header><div class="brand">WIND<span> / </span>LAB</div><div class="tag">HARDWARE CONCEPT · 001</div></header>
+<main>
+<section class="intro"><div class="eyebrow">A PHONE. NOTHING ELSE.</div><h1>WIND PHONE</h1><p>A clean hardware-only phone concept. No operating system, no apps, no launcher and no preinstalled software. Just the physical device.</p></section>
+<section class="stage">
+<div class="device-card"><div class="card-head"><span>DEVICE VIEWS</span><span class="live">● HARDWARE ONLY</span></div>
+<div class="phone-wrap">
+<div class="phone" aria-label="Front view of phone with blank screen"><div class="screen"></div></div>
+<div class="back" aria-label="Rear view of phone"><div class="camera-island"><div class="lens"></div><div class="lens"></div><div class="lens"></div><div class="flash"></div></div><div class="logo">WIND</div></div>
+<div class="side" aria-label="Side buttons"><i class="vol1"></i><i class="vol2"></i><i class="pwr"></i></div>
+</div><div class="caption">FRONT · REAR · RIGHT EDGE — CONCEPT RENDER</div></div>
+<div class="info"><div class="card-head"><span>PHYSICAL CONTROLS & PORTS</span><span>01—09</span></div><h2>Every control has a place.</h2><p>Select a component to see what it is. These are hardware features only; nothing here represents an installed OS.</p>
+<div class="parts">
+<div class="part"><b>Power button</b><small>Right edge · 1 button</small></div><div class="part"><b>Volume + / −</b><small>Right edge · 2 buttons</small></div>
+<div class="part"><b>USB-C port</b><small>Bottom edge · charging/data</small></div><div class="part"><b>SIM tray</b><small>Left edge · eject pinhole</small></div>
+<div class="part"><b>Speaker grille</b><small>Bottom edge · audio output</small></div><div class="part"><b>Microphone</b><small>Bottom edge · audio input</small></div>
+<div class="part"><b>Front camera</b><small>Top bezel · camera module</small></div><div class="part"><b>Rear cameras + flash</b><small>Back panel · camera hardware</small></div>
+<div class="part"><b>3.5 mm audio jack</b><small>Top edge · wired audio</small></div><div class="part"><b>Display</b><small>Front · blank, no interface</small></div>
+</div>
+<div class="controls">
+<button class="active" data-info="Power button: a physical side key. It does not launch or display an operating system in this concept.">Power</button>
+<button data-info="Volume up and down: two separate physical keys on the right edge.">Volume</button>
+<button data-info="USB-C: bottom charging and wired data port.">USB-C</button>
+<button data-info="SIM tray: removable SIM-card tray with an eject pinhole.">SIM tray</button>
+<button data-info="Audio hardware: bottom speaker and microphone, plus a 3.5 mm headphone jack on top.">Audio</button>
+<button data-info="Cameras: front camera, rear camera lenses and LED flash. These are hardware modules, not camera software.">Cameras</button>
+</div><div id="detail" aria-live="polite">Power button: a physical side key. It does not launch or display an operating system in this concept.</div>
+<div class="note"><b>NO OS — BY DESIGN.</b><br>This repository currently contains a visual hardware concept only. No Android, Windows, Linux, firmware, launcher, apps or bootable system is included.</div>
+</div>
+</section>
+</main>
+<footer>WIND PHONE · HARDWARE CONCEPT BY ANI STUDIO · NOT A REAL DEVICE SPECIFICATION</footer>
+<script>
+document.querySelectorAll('.controls button').forEach(button=>button.addEventListener('click',()=>{
+ document.querySelectorAll('.controls button').forEach(item=>item.classList.remove('active'));
+ button.classList.add('active');
+ document.getElementById('detail').textContent=button.dataset.info;
+}));
+</script>
+</body>
+</html>
